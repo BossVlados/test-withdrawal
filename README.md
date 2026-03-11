@@ -1,36 +1,72 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# USDT Withdrawal System
 
-## Getting Started
+Тестовое задание. 
 
-First, run the development server:
+## Быстрый старт
+
+### Prerequisites
+
+- Node.js 18+
+- npm or yarn
+- Supabase account (free tier available)
+
+### Установка
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Установка окружения
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Create a `.env.local` file in the project root with your Supabase credentials:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```env
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+```
 
-## Learn More
+To get these values:
+1. Go to [Supabase Dashboard](https://app.supabase.com)
+2. Select your project
+3. Click Settings → API
+4. Copy the Project URL and anon public key
 
-To learn more about Next.js, take a look at the following resources:
+### Запуск приложения
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Development mode:
+```bash
+npm run dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Navigate to `http://localhost:3000`
 
-## Deploy on Vercel
+Production build:
+```bash
+npm run build
+npm run start
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Запуск тестов
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Запустить все тесты:
+```bash
+npm test
+```
+
+Запустить тесты в watch mode:
+```bash
+npm test -- --watch
+```
+
+Запустить тесты с UI:
+```bash
+npm test:ui
+```
+
+### Покрытие тестов
+
+- **Happy Path Test**: Successful withdrawal submission with state validation
+- **API Error Handling**: 409 Conflict response with user-friendly error messages
+- **Double Submit Protection**: Prevents duplicate submissions through debouncing and state checks
+- **State Transitions**: Validates idle → loading → success/error state flow
+- **Reset Functionality**: Clears state properly for new submissions
